@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="210" viewBox="0 0 1280 210">
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .sq{transform-box:fill-box;transform-origin:center;animation:pop 11s infinite}
+    .sq:nth-child(3n){animation-delay:.12s}.sq:nth-child(4n){animation-delay:.24s}
+    @keyframes pop{0%,8%{opacity:0;transform:scale(.25)}18%,78%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.25)}}
+    @media(prefers-reduced-motion:reduce){.sq{animation:none;opacity:1;transform:none}}
+  </style>
+  <rect x="1" y="1" width="1278" height="208" rx="18" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+  <text x="32" y="43" fill="#FBF3EC" font-size="20" font-weight="700">FIND ME AROUND THE WEB</text>
+  
+  <a href="https://instagram.com/YOUR_HANDLE"><rect x="35" y="90" width="270" height="68" rx="10" fill="#24100F"/><text x="170" y="131" text-anchor="middle" fill="#FBF3EC" font-size="16">Instagram</text></a><a href="https://github.com/YOUR_GITHUB_USERNAME"><rect x="340" y="90" width="270" height="68" rx="10" fill="#24100F"/><text x="475" y="131" text-anchor="middle" fill="#FBF3EC" font-size="16">GitHub</text></a><a href="https://linkedin.com/in/YOUR_HANDLE"><rect x="645" y="90" width="270" height="68" rx="10" fill="#24100F"/><text x="780" y="131" text-anchor="middle" fill="#FBF3EC" font-size="16">LinkedIn</text></a><a href="mailto:you@example.com"><rect x="950" y="90" width="270" height="68" rx="10" fill="#24100F"/><text x="1085" y="131" text-anchor="middle" fill="#FBF3EC" font-size="16">Email</text></a>
+  </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="390" viewBox="0 0 1280 390">
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .sq{transform-box:fill-box;transform-origin:center;animation:pop 11s infinite}
+    .sq:nth-child(3n){animation-delay:.12s}.sq:nth-child(4n){animation-delay:.24s}
+    @keyframes pop{0%,8%{opacity:0;transform:scale(.25)}18%,78%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.25)}}
+    @media(prefers-reduced-motion:reduce){.sq{animation:none;opacity:1;transform:none}}
+  </style>
+  <rect x="1" y="1" width="1278" height="388" rx="18" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+  <text x="32" y="43" fill="#FBF3EC" font-size="20" font-weight="700">FEATURED PROJECTS</text>
+  
+  <a href="https://github.com/YOUR_GITHUB_USERNAME"><rect x="34" y="80" width="570" height="118" rx="10" fill="#24100F"/><text x="56" y="114" fill="#FBF3EC" font-size="19" font-weight="700">Project One</text><text x="56" y="142" fill="#A98F8B" font-size="13">A short description of this project.</text><text x="56" y="171" fill="#E1141A" font-size="12">TypeScript · Next.js · Web</text></a><a href="https://github.com/YOUR_GITHUB_USERNAME"><rect x="644" y="80" width="570" height="118" rx="10" fill="#24100F"/><text x="666" y="114" fill="#FBF3EC" font-size="19" font-weight="700">Project Two</text><text x="666" y="142" fill="#A98F8B" font-size="13">A short description of this project.</text><text x="666" y="171" fill="#E1141A" font-size="12">Python · AI · Automation</text></a><a href="https://github.com/YOUR_GITHUB_USERNAME"><rect x="34" y="225" width="570" height="118" rx="10" fill="#24100F"/><text x="56" y="259" fill="#FBF3EC" font-size="19" font-weight="700">Project Three</text><text x="56" y="287" fill="#A98F8B" font-size="13">A short description of this project.</text><text x="56" y="316" fill="#E1141A" font-size="12">JavaScript · Tools · Open source</text></a><a href="https://github.com/YOUR_GITHUB_USERNAME"><rect x="644" y="225" width="570" height="118" rx="10" fill="#24100F"/><text x="666" y="259" fill="#FBF3EC" font-size="19" font-weight="700">Project Four</text><text x="666" y="287" fill="#A98F8B" font-size="13">A short description of this project.</text><text x="666" y="316" fill="#E1141A" font-size="12">TypeScript · Full stack · App</text></a>
+  </svg>
