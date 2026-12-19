@@ -1,0 +1,27 @@
+{
+  "username": "YOUR_GITHUB_USERNAME",
+  "name": "YOUR NAME",
+  "role": "Developer / Student / Creator",
+  "location": "Thailand",
+  "accent": "#E1141A",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    "Currently building something interesting",
+    "Learning and experimenting every week",
+    "Recently shipped a new project",
+    "Exploring technology and creative ideas"
+  ],
+  "stack": ["TypeScript", "Next.js", "React", "Node.js", "Python", "PostgreSQL", "Docker", "GitHub"],
+  "projects": [
+    { "name": "Project One", "url": "https://github.com/YOUR_GITHUB_USERNAME", "description": "A short description of this project.", "language": "TypeScript", "tags": ["Next.js", "Web"] },
+    { "name": "Project Two", "url": "https://github.com/YOUR_GITHUB_USERNAME", "description": "A short description of this project.", "language": "Python", "tags": ["AI", "Automation"] },
+    { "name": "Project Three", "url": "https://github.com/YOUR_GITHUB_USERNAME", "description": "A short description of this project.", "language": "JavaScript", "tags": ["Tools", "Open source"] },
+    { "name": "Project Four", "url": "https://github.com/YOUR_GITHUB_USERNAME", "description": "A short description of this project.", "language": "TypeScript", "tags": ["Full stack", "App"] }
+  ],
+  "links": [
+    { "label": "Instagram", "url": "https://instagram.com/YOUR_HANDLE", "icon": "instagram" },
+    { "label": "GitHub", "url": "https://github.com/YOUR_GITHUB_USERNAME", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/YOUR_HANDLE", "icon": "linkedin" },
+    { "label": "Email", "url": "mailto:you@example.com", "icon": "mail" }
+  ]
+}
