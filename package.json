@@ -1,0 +1,12 @@
+{
+  "name": "github-squares-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "npm run fetch && npm run render",
+    "preview": "node profile/preview-server.mjs"
+  }
+}
