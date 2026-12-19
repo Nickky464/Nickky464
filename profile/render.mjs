@@ -359,18 +359,18 @@ ${textNode(x + 46, y + 39, label, palette.text, 12)}
     const value = Math.max(0, Number(data.stats?.[key] ?? 0));
     const blocks = Math.min(11, Math.max(1, Math.ceil(Math.log10(value + 1) * 3.2)));
     const x = 28 + index * 117;
-    const baseY = 224;
+    const baseY = 310;
     let tower = "";
     for (let block = 0; block < blocks; block += 1) {
-      const y = baseY - (block + 1) * 14;
+      const y = baseY - (block + 1) * 20;
       const fill = palette.shades[(index + block) % palette.shades.length];
-      tower += `<g class="sq drop" style="--delay:${((block + index * 2) / 18 * 2.2).toFixed(3)}s">${rect(x, y, 76, 11, fill, 2)}</g>`;
+      tower += `<g class="sq drop" style="--delay:${((block + index * 2) / 18 * 2.2).toFixed(3)}s">${rect(x, y, 76, 15, fill, 2)}</g>`;
     }
     return `${tower}
-${textNode(x + 38, baseY - blocks * 14 - 9, value.toLocaleString("en-US"), palette.text, 16, 'font-weight="700" text-anchor="middle"')}
-${textNode(x + 38, 244, statLabels[index], palette.muted, 9, 'text-anchor="middle"')}`;
+${textNode(x + 38, baseY - blocks * 20 - 9, value.toLocaleString("en-US"), palette.text, 16, 'font-weight="700" text-anchor="middle"')}
+${textNode(x + 38, 342, statLabels[index], palette.muted, 9, 'text-anchor="middle"')}`;
   }).join("");
-  await writeCard(`stats-${theme}.svg`, await cardShell("GITHUB STATS", statBlocks, theme, 630, 270, data.sample));
+  await writeCard(`stats-${theme}.svg`, await cardShell("GITHUB STATS", statBlocks, theme, 630, 390, data.sample));
 
   const languages = [...(data.languages ?? [])].filter(language => language.size > 0);
   const languageTotal = languages.reduce((sum, language) => sum + language.size, 0);
