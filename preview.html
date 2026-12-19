@@ -1,16 +1,91 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>GitHub Squares Profile Preview</title>
-<style>
-:root{color-scheme:light dark}body{margin:0;padding:28px;background:#0d1117;color:#e6edf3;font:14px system-ui}
-main{max-width:980px;margin:auto}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
-button{padding:9px 14px;border:1px solid #555;border-radius:8px;background:#222;color:white;cursor:pointer}
-#cards{display:grid;gap:14px}img{width:100%;height:auto;display:block;border-radius:14px}
-body.light{background:#f6f8fa;color:#24292f}
-body.light button{background:white;color:#24292f;border-color:#ccc}
-body.light .note{color:#57606a}.note{color:#aaa}
-</style><main><div class="toolbar"><strong>GitHub Squares — Preview</strong><button onclick="setTheme('dark')">Dark</button><button onclick="setTheme('light')">Light</button><span class="note">Sample data · replace config.json and add avatar.jpg</span></div><div id="cards"></div></main>
-<script>
-const names=["header","about","stack","stats","languages","streak","projects","links","footer"];
-function setTheme(t){document.body.className=t;document.querySelectorAll("#cards img").forEach(img=>img.src=`profile/cards/${img.dataset.card}-${t}.svg`)}
-document.querySelector("#cards").innerHTML=names.map(n=>`<img data-card="${n}" src="profile/cards/${n}-dark.svg" alt="${n} card">`).join("");
-setTheme("dark");
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Animated GitHub Profile Cards</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 18px 56px; background: #e9e9e9; color: #24292f; font: 14px system-ui, sans-serif; }
+    main { max-width: 1280px; margin: auto; }
+    header { margin: 0 0 24px; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: #57606a; }
+    section { margin: 0 0 42px; padding: 18px; border: 1px solid #d0d7de; border-radius: 14px; }
+    section.light { background: #fff; color: #24292f; }
+    section.dark { background: #0d1117; color: #e6edf3; border-color: #30363d; }
+    h2 { margin: 0 0 14px; font-size: 18px; }
+    .cards { display: grid; gap: 12px; }
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    img { display: block; width: 100%; height: auto; }
+    a { display: block; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .buttons a { width: 23%; min-width: 180px; }
+    @media (max-width: 680px) {
+      body { padding: 14px 8px; }
+      section { padding: 9px; }
+      .pair { grid-template-columns: 1fr; }
+      .buttons a { width: 48%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Animated GitHub Profile Cards</h1>
+      <p>Both themes at a maximum README width of 1280px. Sample-labeled metrics are illustrative until a GitHub token fetches real data.</p>
+    </header>
+
+    <section class="light">
+      <h2>Light theme</h2>
+      <div class="cards">
+        <img src="profile/cards/header-light.svg" alt="Nickky GitHub profile header, light theme">
+        <img src="profile/cards/about-light.svg" alt="About and commit log, light theme">
+        <img src="profile/cards/stack-light.svg" alt="Technology stack, light theme">
+        <div class="cards pair">
+          <img src="profile/cards/stats-light.svg" alt="GitHub statistics, light theme">
+          <img src="profile/cards/languages-light.svg" alt="Programming language grid, light theme">
+        </div>
+        <img src="profile/cards/streak-light.svg" alt="Contribution year and streak, light theme">
+        <img src="profile/cards/projects-heading-light.svg" alt="Projects heading, light theme">
+        <div class="cards pair">
+          <a href="https://github.com/Nickky464/blog"><img src="profile/cards/project-1-light.svg" alt="blog project, light theme"></a>
+          <a href="https://github.com/Nickky464/megaClever"><img src="profile/cards/project-2-light.svg" alt="megaClever project, light theme"></a>
+          <a href="https://github.com/Nickky464/smart-clothes-rack"><img src="profile/cards/project-3-light.svg" alt="smart-clothes-rack project, light theme"></a>
+          <a href="https://github.com/Nickky464/Nickky464"><img src="profile/cards/project-4-light.svg" alt="Nickky464 profile project, light theme"></a>
+        </div>
+        <div class="buttons">
+          <a href="https://github.com/Nickky464"><img src="profile/cards/link-1-light.svg" alt="GitHub link button, light theme"></a>
+        </div>
+        <img src="profile/cards/footer-light.svg" alt="Status footer, light theme">
+      </div>
+    </section>
+
+    <section class="dark">
+      <h2>Dark theme</h2>
+      <div class="cards">
+        <img src="profile/cards/header-dark.svg" alt="Nickky GitHub profile header, dark theme">
+        <img src="profile/cards/about-dark.svg" alt="About and commit log, dark theme">
+        <img src="profile/cards/stack-dark.svg" alt="Technology stack, dark theme">
+        <div class="cards pair">
+          <img src="profile/cards/stats-dark.svg" alt="GitHub statistics, dark theme">
+          <img src="profile/cards/languages-dark.svg" alt="Programming language grid, dark theme">
+        </div>
+        <img src="profile/cards/streak-dark.svg" alt="Contribution year and streak, dark theme">
+        <img src="profile/cards/projects-heading-dark.svg" alt="Projects heading, dark theme">
+        <div class="cards pair">
+          <a href="https://github.com/Nickky464/blog"><img src="profile/cards/project-1-dark.svg" alt="blog project, dark theme"></a>
+          <a href="https://github.com/Nickky464/megaClever"><img src="profile/cards/project-2-dark.svg" alt="megaClever project, dark theme"></a>
+          <a href="https://github.com/Nickky464/smart-clothes-rack"><img src="profile/cards/project-3-dark.svg" alt="smart-clothes-rack project, dark theme"></a>
+          <a href="https://github.com/Nickky464/Nickky464"><img src="profile/cards/project-4-dark.svg" alt="Nickky464 profile project, dark theme"></a>
+        </div>
+        <div class="buttons">
+          <a href="https://github.com/Nickky464"><img src="profile/cards/link-1-dark.svg" alt="GitHub link button, dark theme"></a>
+        </div>
+        <img src="profile/cards/footer-dark.svg" alt="Status footer, dark theme">
+      </div>
+    </section>
+  </main>
+</body>
+</html>

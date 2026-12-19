@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="78" viewBox="0 0 280 78">
+<style>
+@font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,d09GMgABAAAAAAPwABAAAAAAB/wAAAOXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxsBmA/U1RBVF4AVBEICoN8gzQLGAABNgIkAywEIAWEPgcgDAcbhAZRFHEm+5lg06kteBFaJjBxGNfZEuMLFOQowmc3WEE8r0fN+8kqWVGXpXOgWpG13NMVhEvb2mBWMdQZKrcKXkzDmSyT27w07ff18/B5e38b8Qh2AxxEu8uH3QWeSCRRDNX/AOmw5/+aev/ocAPMAh6d8SwTjxfZNuSIogO6N6EowE1svkF3kwN1dTICXAGAEM6EACgZBQyhp7Bee3oLGTrg//+ACVqha7HF1SUohJJAbNgnXG4RrDRbgLyr9oE+QXmh5kMJFwYVR44NsjMB6jih01MPWYED1KV6ADRl42UyiHJAwYWPFlMbGwDnRVL5z7+bMCdJaiR2P7kDVdV9ECn59d+ggK84iBU7h9vEgJGH8JkHIl5Fikao8AQAARpQocsKUA+gmmeVCcgLQAEN+IoT4CuhHODKmaKLdGjDoX5BpIMGRJe5k3babHXCx4Qs+5wHABOAP8AZrABHQSDAl9sorpeIYALkEusa4G74eLsOXHT7tmgz79wxF9+6hTHztrHoJmrGLXPxHRFDTGbcvGk6mMrUTN3QDAU9kmRgtH10MRNnrtExre82V7kSoBXIaYibMnGTlbJWJCaGmmFyeKDJ3F+eR94cveiszDxXn3qGGaczXCoHZOX2q2iszO0Lt6qs7J+d07eil1VeWVJSWWE1WZVVoFt5ldVrjf3uSHlOv7EM3u73KnxV2Mv1bn/VTpNLdUd9ma/3yOa0HTLF19eyG6o6Dx7bf2c/JTahpaiiqnxdOXtRQXmNtc4igK72pVmHbP3mCZsRda1NNVWb7c2be21+aD+sKitdZ5Ps0n/ihIH9evWzyqoLCsurrfK7AydPIGVBVEdYuB0VZYeHdaDiSQKOGB50ogHQFVSK5uLwCKDyde1m7N7+HqVfnTXtBcCD6/s2gfj7Vz+Z/v+2jOQBxwIAgv9rVdsE8i1FYNW+zhzUPUfgEbxBr2juTNOp2QA8JcAUJ8YfsgRgUmb0IhopLsBpPyqGCPXPUNxdZmhK/TF0qUyGg2CndEfJqgICrvwZOu4uMzxwZfxTnuSADQWE0BEi+ByaBwaHxUaOGciaJDhCkTMohNquGSyKT5DuGaSIA4W4gY6Bvv52C+eSuGZDW1k6tra8vLrR+IXlO9DWL/lFPzfQizDutgOMJp6M55KEXAYN4VYUYkNykb525EJkK7LQ1WVxJm+nbHRoUKB7Qavd79rr4nzp/g81AIjY4/F/7vSl) format('woff2');font-weight:100 900}
+text{font-family:JetBrainsMono,monospace}
+.sq{transform-box:fill-box;transform-origin:center;animation:tile 12s cubic-bezier(.2,.7,.2,1) infinite both;animation-delay:var(--delay,0s)}
+.tile-flip{transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite both;animation-delay:var(--delay,0s)}
+.drop{animation-name:drop}
+.sq:nth-child(odd){animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@keyframes tile{0%,55%,100%{opacity:1;transform:scale(1)}59%,67%{opacity:0;transform:scale(.3)}68%{opacity:0}79%{opacity:1;transform:scale(1)}}
+@keyframes flip{0%,55%,100%{opacity:1;transform:rotateX(0)}59%,67%{opacity:0;transform:rotateX(88deg)}68%{opacity:0;transform:rotateX(88deg)}79%{opacity:1;transform:rotateX(0)}}
+@keyframes drop{0%,55%,100%{opacity:1;transform:translateY(0)}59%,67%{opacity:0;transform:translateY(-18px) scale(.3)}68%{opacity:0;transform:translateY(-18px) scale(.3)}79%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes draw{0%,55%,100%{stroke-dashoffset:0}59%,67%{stroke-dashoffset:1000}79%{stroke-dashoffset:0}}
+@keyframes sweep{0%,58%,100%{transform:translateX(-700px);opacity:0}64%{opacity:.8}79%{transform:translateX(700px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sq,.tile-flip,.branch,.sweep{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+</style>
+<rect x="1" y="1" width="278" height="76" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<text x="30" y="42" fill="#1E0B0C" font-size="16" font-weight="700" letter-spacing="1"></text>
+
+<rect x="2" y="2" width="276" height="72" rx="12" fill="#F1E2DD" stroke="#EAD3CC"/>
+<svg x="28" y="30" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1E0B0C" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+<text x="67" y="49" fill="#1E0B0C" font-size="16" font-weight="700">GitHub</text>
+</svg>

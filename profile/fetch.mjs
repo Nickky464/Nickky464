@@ -1,9 +1,14 @@
 import fs from "node:fs/promises";
-import config from "./config.json" with { type: "json" };
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const profileDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.dirname(profileDir);
+const config = JSON.parse(await fs.readFile(path.join(profileDir, "config.json"), "utf8"));
 const token = process.env.GITHUB_TOKEN;
+
 if (!token) {
-  console.log("GITHUB_TOKEN is not set. Keeping sample data.");
+  console.log("GITHUB_TOKEN is not set; the renderer will use labeled sample data.");
   process.exit(0);
 }
 
@@ -11,6 +16,7 @@ const query = `
 query($login: String!) {
   user(login: $login) {
     contributionsCollection {
+      totalCommitContributions
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
@@ -20,11 +26,13 @@ query($login: String!) {
     issues { totalCount }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100, isFork: false) {
       totalCount
-      nodes { stargazerCount languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-        edges { size node { name color } }
-      } }
+      nodes {
+        stargazerCount
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name color } }
+        }
+      }
     }
-    starredRepositories { totalCount }
     followers { totalCount }
   }
 }`;
@@ -38,47 +46,76 @@ const response = await fetch("https://api.github.com/graphql", {
   },
   body: JSON.stringify({ query, variables: { login: config.username } })
 });
-if (!response.ok) throw new Error(`GitHub API error: ${response.status} ${await response.text()}`);
+if (!response.ok) {
+  throw new Error(`GitHub GraphQL request failed with HTTP ${response.status}.`);
+}
+
 const payload = await response.json();
-if (payload.errors?.length) throw new Error(payload.errors.map(e => e.message).join("; "));
-const user = payload.data.user;
+if (payload.errors?.length) {
+  throw new Error(`GitHub GraphQL request failed: ${payload.errors.map(error => error.message).join("; ")}`);
+}
+
+const user = payload.data?.user;
 if (!user) throw new Error(`GitHub user "${config.username}" was not found.`);
 
-const repos = user.repositories.nodes;
+const repositories = user.repositories.nodes;
 const languageTotals = new Map();
-for (const repo of repos) for (const edge of repo.languages.edges) {
-  const old = languageTotals.get(edge.node.name) || { name: edge.node.name, color: edge.node.color, size: 0 };
-  old.size += edge.size;
-  languageTotals.set(edge.node.name, old);
+for (const repository of repositories) {
+  for (const edge of repository.languages.edges) {
+    const language = languageTotals.get(edge.node.name) ?? {
+      name: edge.node.name,
+      color: edge.node.color || "#8b949e",
+      size: 0
+    };
+    language.size += edge.size;
+    languageTotals.set(edge.node.name, language);
+  }
 }
-const languages = [...languageTotals.values()].sort((a,b) => b.size-a.size).slice(0, 8);
-const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
-const weeks = user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
-let longest = 0, current = 0, run = 0;
-for (const day of weeks) {
-  if (day.contributionCount > 0) { run++; longest = Math.max(longest, run); }
-  else run = 0;
+
+const days = user.contributionsCollection.contributionCalendar.weeks.flatMap(week => week.contributionDays);
+let longest = { length: 0, startDate: null, endDate: null };
+let runStart = null;
+let runLength = 0;
+for (const day of days) {
+  if (day.contributionCount > 0) {
+    runStart ??= day.date;
+    runLength += 1;
+    if (runLength > longest.length) {
+      longest = { length: runLength, startDate: runStart, endDate: day.date };
+    }
+  } else {
+    runStart = null;
+    runLength = 0;
+  }
 }
-for (let i = weeks.length - 1; i >= 0 && weeks[i].contributionCount > 0; i--) current++;
+
+let currentStreak = 0;
+let cursor = days.length - 1;
+if (days[cursor]?.contributionCount === 0) cursor -= 1;
+for (; cursor >= 0 && days[cursor].contributionCount > 0; cursor -= 1) currentStreak += 1;
 
 const data = {
   sample: false,
-  fetchedAt: new Date().toISOString(),
   stats: {
+    commits: user.contributionsCollection.totalCommitContributions,
     pullRequests: user.pullRequests.totalCount,
     issues: user.issues.totalCount,
-    stars,
+    stars: repositories.reduce((total, repository) => total + repository.stargazerCount, 0),
     repos: user.repositories.totalCount,
     followers: user.followers.totalCount
   },
   contributions: {
     total: user.contributionsCollection.contributionCalendar.totalContributions,
-    days: weeks,
-    currentStreak: current,
-    longestStreak: longest
+    days,
+    currentStreak,
+    longestStreak: longest.length,
+    longestStreakStart: longest.startDate,
+    longestStreakEnd: longest.endDate
   },
-  languages: languages.map(l => ({ name: l.name, color: l.color || "#8b949e", size: l.size })),
+  languages: [...languageTotals.values()].sort((a, b) => b.size - a.size)
 };
-await fs.mkdir("profile/data", { recursive: true });
-await fs.writeFile("profile/data/github.json", JSON.stringify(data, null, 2));
+
+const dataDir = path.join(profileDir, "data");
+await fs.mkdir(dataDir, { recursive: true });
+await fs.writeFile(path.join(dataDir, "github.json"), `${JSON.stringify(data, null, 2)}\n`);
 console.log("GitHub profile data updated.");
